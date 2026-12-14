@@ -5,6 +5,7 @@ import './App.css';
 import Countdown from './components/Countdown/Countdown';
 import BoostInformationOverlay from './components/BoostInformationOverlay/BoostInformationOverlay'
 import IngameOverlay from './components/IngameOverlay/IngameOverlay';
+import FocusedPlayerOverlay from './components/FocusedPlayerOverlay/FocusedPlayerOverlay';
 import NextGame from './components/NextGame/NextGame';
 import CurrentStanding from './components/CurrentStanding/CurrentStanding';
 import CurrentStandingEdit from './components/CurrentStandingEdit/CurrentStandingEdit';
@@ -41,6 +42,7 @@ function App() {
           <Route path="/post-game-screen" element={<PostGameScreen />} />
           <Route path="/polling-results" element={<Polling />} />
           <Route path="/ingame-overlay" element={<IngameOverlay />} />
+          <Route path="/focused-player-bar" element={<FocusedPlayerOverlay />} />
           <Route path="/next-game" element={<NextGame />} />
           <Route path="/current-standing" element={<CurrentStanding />} />
           <Route path="/current-standing-edit" element={<CurrentStandingEdit />} />

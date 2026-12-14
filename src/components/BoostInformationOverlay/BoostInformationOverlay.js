@@ -3,7 +3,6 @@ import React, { Component } from 'react';
 import styles from './BoostInformationOverlay.module.css';
 import BoostInformationPlayer from './BoostInformationPlayer/BoostInformationPlayer';
 import PlayerImage from '../PlayerImage/PlayerImage';
-import FocusedPlayerBar from '../FocusedPlayerBar/FocusedPlayerBar';
 
 import imageAssist from '../../assets/images/IngameIcons/Assist_points_icon.png'
 import imageSave from '../../assets/images/IngameIcons/Save_points_icon.png'
@@ -552,6 +551,23 @@ class BoostInformationOverlay extends Component {
 
     }
 
+    let CurrentPlayerContainerStyle = { display: 'none' }
+    if (this.props.overlayShowing && this.props.targetOverlayShowing && this.state.hasTarget) {
+      if (currentPlayerTeam === 0) {
+        CurrentPlayerContainerStyle = {
+          borderColor: '#1c2e4a',
+          background: 'linear-gradient(180deg, rgba(28, 46, 74, 0.8) 0%, rgba(29, 47, 75, 0.85) 100%)'
+        }
+      }
+      else {
+        CurrentPlayerContainerStyle = {
+          borderColor: '#681b1d',
+          background: 'linear-gradient(180deg, rgba(104, 27, 29, 0.8) 0%, rgba(105, 28, 30, 0.8) 100%)'
+        }
+
+      }
+    }
+
     let CurrentReplayContainerStyle = { display: 'none' }
     if (this.props.overlayShowing && this.props.targetOverlayShowing && this.state.isReplay) {
       if (this.state.goalInfo.scorer.teamnum === 0) {
@@ -650,10 +666,47 @@ class BoostInformationOverlay extends Component {
           </div>
         </div>
 
-        <FocusedPlayerBar
-          player={currentPlayer}
-          team={currentPlayerTeam}
-          visible={this.props.overlayShowing && this.props.targetOverlayShowing && this.state.hasTarget && !this.state.isReplay} />
+        <div className={styles.CurrentPlayerOuterContainer}>
+          <div className={styles.CurrentPlayerContainer} style={CurrentPlayerContainerStyle}>
+            <div>
+              <div className={styles.CurrentTargetText}>
+                <p>{this.truncate(currentPlayer.name, 15)}</p>
+              </div>
+            </div>
+            <div className={styles.statContainer}>
+              <div className={styles.statItem}>
+                <img src={imageGoal} alt=''></img>
+                <p>{currentPlayer.goals}</p>
+              </div>
+              <div className={styles.statItem}>
+                <img src={imageAssist} alt=''></img>
+                <p>{currentPlayer.assists}</p>
+              </div>
+              <div className={styles.statItem}>
+                <img src={imageSave} alt=''></img>
+                <p>{currentPlayer.saves}</p>
+              </div>
+              <div className={styles.statItem}>
+                <img src={imageDemolish} alt=''></img>
+                <p>{currentPlayer.demos}</p>
+              </div>
+              <div className={styles.statItem}>
+                <img src={imageShot} alt=''></img>
+                <p>{currentPlayer.shots}</p>
+              </div>
+            </div>
+          </div>
+          <div className={styles.CurrentBoostContainer} style={CurrentPlayerContainerStyle}>
+            <div className={styles.CurrentBoostTextContainer}>
+              <div className={styles.CurrentBoostText}>
+                <p>Boost</p>
+              </div>
+            </div>
+            <div className={styles.CurrentBoostNumber}>
+              <p className={styles.CurrentBoostNumber}>{currentPlayer.boost}</p>
+            </div>
+          </div>
+        </div>
 
         {currentReplayInfo}
 
