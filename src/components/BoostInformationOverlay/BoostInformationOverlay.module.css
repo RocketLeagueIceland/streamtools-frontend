@@ -68,28 +68,7 @@ html {
 }
 
 
-.CurrentPlayerOuterContainer{
-  margin-top: 598px;
-  margin-left: 252px;
-  margin-right: 267px;
-  display: flex;
-  justify-content: space-between;
-  /* align-items: center; */
-  z-index: 2;
-}
 
-.CurrentPlayerContainer {
-  border: 4px solid #1c2e4a;
-  border-radius: 10px;
-  background: rgb(249,249,249);
-  background: rgb(59,59,59);
-  background: linear-gradient(180deg, rgba(28, 46, 74, 0.8) 0%, rgba(29, 47, 75, 0.85) 100%);
-  font-family: "LEMONMILK";
-  color: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
 
 .CurrentTargetText{
   font-family: "LEMONMILK";
@@ -103,61 +82,17 @@ html {
   margin-bottom: 15px;
 }
 
-.statContainer{
-  display: flex;
-}
 
-.statItem {
-  width: 65px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 0 5px;
-}
 
-.statItem img {
-  height: 40px;
-}
 
-.statItem p {
-  margin: 0;
-}
 
-.SmallText {
-  font-size: 10px;
-}
 
-.CurrentBoostContainer {
-  border: 4px solid #1c2e4a;
-  width: 163px;
-  height: 124px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, rgba(28, 46, 74, 0.8) 0%, rgba(29, 47, 75, 0.85) 100%);
-  font-family: "LEMONMILK";
-  color: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
 
-.CurrentBoostTextContainer {
-  margin: 0
-}
 
-.CurrentBoostText p{
-  font-family: "LEMONMILK";
-  color: white;
-  font-size: 25px;
-  margin: 0;
-}
 
-.CurrentBoostNumber {
-  font-size: 50px;
-  margin: 0;
-}
 
 .CurrentReplayOuterContainer{
+  margin-top: 598px;
   margin-left: 252px;
   display: flex;
   justify-content: flex-start;
