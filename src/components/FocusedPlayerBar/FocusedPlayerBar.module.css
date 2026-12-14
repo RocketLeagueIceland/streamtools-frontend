@@ -1,0 +1,116 @@
+/* Same language as the rest of the in-game overlay: LEMONMILK, the navy/red team
+   gradients from left_bar_bigger.png / right_bar_bigger.png, dark translucent boxes,
+   10px corners and white boost lines on a dark track. */
+
+.Bar {
+  position: absolute;
+  left: 252px;
+  bottom: 28px;
+  display: flex;
+  align-items: flex-end;
+  font-family: "LEMONMILK";
+  color: white;
+  z-index: 2;
+}
+
+.Visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.Hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease-in, transform 0.4s ease-in;
+}
+
+.PlayerBlock {
+  width: 400px;
+  height: 76px;
+  box-sizing: border-box;
+  padding: 10px 20px 14px 22px;
+  border-radius: 10px 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.Blue {
+  background: linear-gradient(90deg, rgba(28, 46, 74, 0.92) 0%, rgba(27, 35, 47, 0.92) 100%);
+}
+
+.Orange {
+  background: linear-gradient(90deg, rgba(122, 23, 18, 0.92) 0%, rgba(67, 25, 23, 0.92) 100%);
+}
+
+.PlayerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.Name {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.BoostNumber {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.BoostTrack {
+  height: 10px;
+  background-color: rgba(34, 34, 34, 0.5);
+}
+
+.BoostFill {
+  height: 100%;
+  background-color: #ffffff;
+  transition: width 0.15s ease;
+}
+
+.StatStrip {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background: linear-gradient(180deg, rgba(59, 59, 59, 0.85) 0%, rgba(40, 40, 40, 0.9) 100%);
+  border-radius: 0 10px 10px 0;
+  box-sizing: border-box;
+}
+
+.BlueEdge {
+  border-top: 4px solid #1c2e4a;
+}
+
+.OrangeEdge {
+  border-top: 4px solid #7a1712;
+}
+
+.Stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 18px;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.Stat:last-child {
+  border-right: none;
+}
+
+.StatValue {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.StatLabel {
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0.8;
+}
